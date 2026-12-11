@@ -2,7 +2,7 @@
     position: relative;
     width: 100%;
     height: 100dvh;
-    overflow: hidden;
+    overflow: clip;
 }
 
 .os-main-background {
@@ -105,8 +105,8 @@
 }
 
 .desktop-popup-anchored {
-    left: var(--popup-left);
-    top: var(--popup-top);
+    left: var(--popup-left, 10%);
+    top: var(--popup-top, 12%);
     right: auto;
 }
 
