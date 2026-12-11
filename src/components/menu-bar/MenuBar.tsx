@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react'
+import {type MouseEventHandler, useEffect, useState} from 'react'
 import {useBattery} from 'react-use'
 import './MenuBar.css'
 
@@ -7,9 +7,12 @@ interface MenuBarProps {
     currentModeIsDark: boolean
     onToggleMode: () => void
     onOpenHelp: () => void
+    onOpenPublicNotice: MouseEventHandler<HTMLButtonElement>
 }
 
-export default function MenuBar({focusedAppName, currentModeIsDark, onToggleMode, onOpenHelp,}: MenuBarProps) {
+export default function MenuBar({
+    focusedAppName, currentModeIsDark, onToggleMode, onOpenHelp, onOpenPublicNotice,
+}: MenuBarProps) {
     const [potatoIsSpeaking, setPotatoIsSpeaking] = useState(false)
     const [currentTimeString, setCurrentTimeString] = useState<string | null>("")
     const [miguIsSpeaking, setMiguIsSpeaking] = useState(false)
@@ -58,7 +61,7 @@ export default function MenuBar({focusedAppName, currentModeIsDark, onToggleMode
                 {/* left side menu bar*/}
 
                 <div className="menu-bar-text">{focusedAppName}</div>
-                <a className="menu-bar-button">Resume
+                <button type="button" className="menu-bar-button" onClick={onOpenPublicNotice}>Resume
                     <span className="link-icon-stack">
                     <img
                         className="link-icon-menubar link-icon-default"
@@ -71,7 +74,7 @@ export default function MenuBar({focusedAppName, currentModeIsDark, onToggleMode
                         alt=""
                     />
                 </span>
-                </a>
+                </button>
                 <a className="menu-bar-button" href="https://github.com/emtato" target="_blank">GitHub
                     <span className="link-icon-stack">
                     <img
@@ -86,7 +89,7 @@ export default function MenuBar({focusedAppName, currentModeIsDark, onToggleMode
                     />
                 </span>
                 </a>
-                <a className="menu-bar-button">LinkedIn
+                <button type="button" className="menu-bar-button" onClick={onOpenPublicNotice}>LinkedIn
                     <span className="link-icon-stack">
                     <img
                         className="link-icon-menubar link-icon-default"
@@ -99,7 +102,7 @@ export default function MenuBar({focusedAppName, currentModeIsDark, onToggleMode
                         alt=""
                     />
                 </span>
-                </a>
+                </button>
                 <a className="menu-bar-button" href="mailto:earmileya@gmail.com">Email Me!
                     <span className="link-icon-stack">
                     <img

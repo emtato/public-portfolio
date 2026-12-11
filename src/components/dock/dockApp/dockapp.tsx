@@ -1,9 +1,9 @@
 import './dockApp.css'
-import {useState} from "react";
+import {type MouseEventHandler, useState} from "react";
 
 interface DockAppProps {
     src: string
-    onClick?: () => void
+    onClick?: MouseEventHandler<HTMLButtonElement>
     href?: string
     rotate?: boolean
     mobileHide?: boolean
@@ -23,9 +23,9 @@ export default function DockApp({
         {href &&
             <a className="app-button" href={href} target="_blank"
             >{icon}</a>}
-        {!href &&
-            <div className="app-button" onClick={onClick}
-            >{icon}</div>}
+        {!href && onClick &&
+            <button type="button" className="app-button" aria-label={hoverText} onClick={onClick}>{icon}</button>}
+        {!href && !onClick && <div className="app-button">{icon}</div>}
         {isHovered && <div className={`app-icon-hoverText browserOpen-${browserOpen}`}>{hoverText}</div>}
     </div>
 }

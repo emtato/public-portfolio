@@ -1,7 +1,11 @@
 import './Contact.css'
-import {useEffect, useState} from "react";
+import {type MouseEventHandler, useEffect, useState} from "react";
 
-export default function Contact() {
+interface ContactProps {
+    onOpenPublicNotice: MouseEventHandler<HTMLButtonElement>
+}
+
+export default function Contact({onOpenPublicNotice}: ContactProps) {
     const [copied, setCopied] = useState(false)
     const now = new Date();
 
@@ -102,9 +106,9 @@ export default function Contact() {
                             <div className="contact-current-time-text">my current time: {myTime}</div>
                         </div>
                         <div className="contact-card-links">
-                            <a>LinkedIn</a>
+                            <button type="button" onClick={onOpenPublicNotice}>LinkedIn</button>
                             <a href="https://github.com/emtato" target="_blank" rel="noreferrer">GitHub</a>
-                            <a>Resume</a>
+                            <button type="button" onClick={onOpenPublicNotice}>Resume</button>
                         </div>
                         <div className="contact-card-details">
                             <div className="contact-card-location">

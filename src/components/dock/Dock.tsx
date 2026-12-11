@@ -1,16 +1,17 @@
 import './dock.css'
 import './dockApp/dockApp.css'
 import DockApp from './dockApp/dockapp.tsx'
-import {useEffect, useState} from "react";
+import {type MouseEventHandler, useEffect, useState} from "react";
 
 interface DockProps {
     openBrowserCallback: () => void
     openContact: () => void
     openTempo: () => void
+    onOpenPublicNotice: MouseEventHandler<HTMLButtonElement>
     browserOpen: boolean
 }
 
-export default function Dock({openBrowserCallback, openContact, openTempo, browserOpen}: DockProps) {
+export default function Dock({openBrowserCallback, openContact, openTempo, onOpenPublicNotice, browserOpen}: DockProps) {
     const [copied, setCopied] = useState(false)
     useEffect(() => {
         if (!copied) return
@@ -41,7 +42,7 @@ export default function Dock({openBrowserCallback, openContact, openTempo, brows
             {/*TODO: onhover, show app name and outline icon white or make it highlighted idk*/}
             <DockApp src="/assets/app-icons/mail.png" onClick={openContact} hoverText="contact me"
                      browserOpen={browserOpen}/>
-            <DockApp src="/assets/app-icons/linkedin.png"
+            <DockApp src="/assets/app-icons/linkedin.png" onClick={onOpenPublicNotice}
                      hoverText="linkedin" browserOpen={browserOpen}/>
             <DockApp src="/assets/app-icons/calendar.png" onClick={openTempo} hoverText="tempo"
                      browserOpen={browserOpen}/>

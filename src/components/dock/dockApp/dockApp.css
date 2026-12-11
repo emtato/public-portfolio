@@ -19,6 +19,7 @@
     height: var(--dock-height);
     aspect-ratio: 1;
     border: none;
+    padding: 0;
     background-color: transparent;
     cursor: pointer;
 }
@@ -50,7 +51,7 @@
     top: -70%;
     color: var(--color-dark-brown);
     font: 10px "Emtato Pixel";
-    transform: translateX(-50%);
+    transform: translateX(65%);
 }
 
 .browserOpen-false { /* browser closed -> dark background -> light tet colour */

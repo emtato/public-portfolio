@@ -187,7 +187,15 @@
     font-size: 1.25em;
 }
 
-.contact-card-links a {
+.contact-card-links button {
+    font: inherit;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.contact-card-links a,
+.contact-card-links button {
     color: #0000ee;
     text-decoration: underline;
     cursor: pointer;

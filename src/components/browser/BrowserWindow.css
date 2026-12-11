@@ -270,50 +270,6 @@
     opacity: 1;
 }
 
-.newTabError {
-    position: absolute;
-    width: 20%;
-    aspect-ratio: 64/39;
-    z-index: 16;
-    right: 10%;
-    top: 10%;
-}
-
-.newTabError-img {
-    width: 100%;
-    height: 100%;
-    image-rendering: pixelated;
-    z-index: 16;
-}
-
-.newTabError-header {
-    font: 16px "Emtato Pixel";
-    color: var(--color-warm-cream);
-    position: absolute;
-    top: 7%;
-    left: 35%;
-    z-index: 17;
-}
-
-.newTabError-text {
-    font: 14px "Emtato Pixel";
-    color: var(--color-smoky-charcoal);
-    position: absolute;
-    top: 25%;
-    left: 5%;
-    line-height: 1.4;
-    z-index: 17;
-}
-
-.newTabError-close-button {
-    position: absolute;
-    top: 6%;
-    left: 4.5%;
-    width: 6%;
-    aspect-ratio: 1;
-    cursor: pointer;
-}
-
 /* ------------------------------------------------------------------------------------------- -v-
                                     browser main page contents
 ----------------------------------------------------------------------------------------------- -o- */
@@ -447,7 +403,4 @@
         left: 22px
     }
 
-    .newTabError {
-        width: 80%;
-    }
 }

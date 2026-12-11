@@ -1,5 +1,5 @@
 import './BrowserWindow.css'
-import {useEffect, useRef, useState} from "react";
+import {type MouseEventHandler, useEffect, useRef, useState} from "react";
 import BrowserTab from "./BrowserTab.tsx";
 import AboutMe from "../about/AboutMe.tsx";
 import Experience from "../experience/Experience.tsx";
@@ -15,6 +15,8 @@ export interface BrowserWindowProps {
     selectedActiveTab: number //if parent wants to pick a tab (mail in dock pressed)
     appSaysOpen: boolean
     onTabChange: (tab: number) => void
+    onNewTab: () => void
+    onOpenPublicNotice: MouseEventHandler<HTMLButtonElement>
 }
 
 const tabNames = new Map<number, string>([
@@ -24,13 +26,12 @@ const tabNames = new Map<number, string>([
 ])
 export default function BrowserWindow({
                                           onClose, isBig, maximize, minimize, selectedActiveTab, appSaysOpen,
-                                          onTabChange
+                                          onTabChange, onNewTab, onOpenPublicNotice
                                       }: BrowserWindowProps) {
     const [activeTab, setActiveTab] = useState(selectedActiveTab) //0 -> about me, 1 -> projects, 2 -> contact
     const [url, setUrl] = useState(tabNames.get(activeTab) ? tabNames.get(activeTab)! : "emtato://about-me")
     const backHistory = useRef(new Stack<number>());
     const forwardHistory = useRef(new Stack<number>());
-    const [newTabError, setNewTabError] = useState(false)
 
     useEffect(() => {
         if (selectedActiveTab !== activeTab) {
@@ -139,27 +140,17 @@ export default function BrowserWindow({
                             setUrl("")
                         }} onChange={(event) => setUrl(event.currentTarget.value)}></input>
                     </form>
-                    <button className="browser-nav-button" onClick={() => setNewTabError(true)}>
-                        <img className="browser-nav-icon" alt="a" src="/assets/browser/toolbar/new-tab.png"/>
+                    <button className="browser-nav-button" aria-label="New Tab" onClick={onNewTab}>
+                        <img className="browser-nav-icon" alt="" src="/assets/browser/toolbar/new-tab.png"/>
                     </button>
                 </div>
             </div>
-            {newTabError &&
-                <div className="newTabError">
-                    <img className="newTabError-img" alt="a" src="/assets/system/error-window.png"/>
-                    <div className="newTabError-header">error :&lt;</div>
-                    <div className="newTabError-text">sorry i dont have enough ram for 4 tabs .-. <br/><br/> have u seen
-                        the prices ? :o
-                    </div>
-                    <img className="newTabError-close-button" alt="a" src="/assets/system/close-icon.png"
-                         onClick={() => setNewTabError(false)}/>
-                </div>}
             <div className="browser-window-page-content">
                 {/* render pages*/}
                 <div className="browser-window-page">
                     {activeTab === 0 && <AboutMe nextTab={() => changeTab(1)}/>}
                     {activeTab === 1 && <Experience BrowserSaysOpen={appSaysOpen}/>}
-                    {activeTab === 2 && <Contact/>}
+                    {activeTab === 2 && <Contact onOpenPublicNotice={onOpenPublicNotice}/>}
                     {activeTab == 3 && <div className="browser-tab-empty"/>}
                 </div>
             </div>
