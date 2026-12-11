@@ -1,0 +1,68 @@
+  Mac-style startup: potato logo + “Emtato loading…”; ~1 second, once per session.
+* Desktop with pixel icons, dock, menu bar, and Potato Browser inspired by arc + chrome browser window.(make icon understandable so users can reopen browser)
+* Menu bar: potato logo, app name, resume, GitHub, linkedin, email (redirect),  ? (help) | (right side) battery, theme (day/night) clock + date
+* Browser opens by default to about me. Other tab is projects, contact,
+    * Project tab in browser is great for fast browsing (recruiters) skim projects, stack, title, cover image in a 2x3 grid)
+    * Experience also appear as desktop apps (fun /interactivity aspect); clicking either the card or app opens a detailed project window.
+    * Hover bubbles over desktop “apps”  provide quick previews, but no essential information is hover-only.
+* Experience page can hint: “Each project is also an app—close this window to explore.”
+* About tab opens a pixelated diary with photos, alongside an immediately readable short bio.
+    * Introduces me,  (picture of me) my hobbies (photos of food, gym, photography) a brief timeline below of my history?
+* Keep resume, GitHub, LinkedIn, and email permanently accessible. (Menu bar?)
+* Interactivity: whatever url entered into the tab and enter makes the actual portfolio website redirect to that url completely
+* Support mobile, keyboard navigation, real URLs, and the browser back button.
+
+
+
+about me:
+* one wide pixel notebook background asset with both pages + spine visible. zoom/pan to one half at a time. text, photos, doodles etc are placed over it later so i can draw the notebook before deciding exact content
+* first view is the left page: about me part 1 + immediately readable short bio
+* scrolling down/right arrow/on-screen arrow pans the camera across the spine to the right page: about me part 2
+    * need a visual arrow/doodle/button so its obvious theres more content
+    * arrow, keyboard, and scrolling should all control the same transition
+* scrolling again pans back left and stops with the spine centred
+* as scrolling continues, notebook background fades and the spiral slowly unravels into a straight line for my timeline
+    * scroll controls animation progress at the users own pace; scrolling backwards should rewind it
+    * spiral should be its own transparent layer/animation frames instead of redrawing the whole notebook every frame (maybe 12-24 frames)
+* visual layers: notebook background, html text/photos/doodles, spiral animation, timeline
+* keep each notebook half mostly inside one browser view so scrolling means advance the scene instead of scroll through a long page
+* hover over photos: zoom slightly, rotate/straighten a little, bring to front. tap alternative on mobile and no important info only on hover
+* decorative arrows, drawings, tape, shadows, page thickness, bookmarks etc to make it feel like a physical scrapbook instead of plain lined paper
+* reduced-motion/mobile fallback can use simple fades/page switches instead of the full camera + spiral animation
+
+Pixel-drawn arrows and doodles
+Pixelated tape, stickers, or photo borders
+Pixel navigation controls
+
+
+timeline:  tutoring, ib ee, tfs, shad, chess club co lead, uot, ops
+
+Full experience cards
+- Tutoring — 2021–2024
+- Physics Extended Essay — emphasize the research question, investigation, result, and grade A
+- OPS —  current professional anchor
+Compact academic milestones
+- TFS — 97% average, with HL Physics, Chemistry, and Geography
+- University of Toronto — Computer Science, 3.76/4.0 GPA
+
+    Dean’s list: little milestone rather than a full card
+hackathons
+
+future: 2026 sumer dean's list
+
+
+mobile work to do:
+
+
+
+
+camera/photo app ? just random for fun. open -> cat selfie you look great diva + show my photo gallery
+pencil pen eraser beside notebook
+*STICKY NOTES?? :O
+
+maps: where am i? ("probably around here")
+contact dock app also opens contact page
+music app opens my apple music link
+discord copies my discord @
+trash > click and it shows something funny idk think ems
+

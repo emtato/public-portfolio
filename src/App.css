@@ -1,0 +1,96 @@
+.os-main {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.os-main-background {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: 75% center;
+}
+
+/* loading */
+
+.loading-main {
+    background-color: var(--color-black);
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center; /* Vertically aligns the children */
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 0;
+    font: 80% "Emtato Pixel";
+}
+
+.potato-icon {
+    width: 10vh;
+    height: 9vh;
+    image-rendering: pixelated;
+    margin-top: 35vh;
+    margin-bottom: 10vh;
+}
+
+.loading-text {
+    color: var(--color-warm-cream);
+    font: inherit;
+}
+
+.loading-bar {
+    width: 240px;
+    height: 6px;
+    margin-top: 2vh;
+    background-color: var(--color-smoky-charcoal);
+    overflow: hidden;
+    border-radius: 3px;
+    margin-bottom: 30vh;
+}
+
+.loading-bar-fill {
+    width: 0;
+    height: 100%;
+    background-color: var(--color-warm-cream);
+    animation: fake-loading 900ms linear forwards;
+}
+
+@keyframes fake-loading {
+    0% { /* percent of animation duration passed*/
+        width: 0; /* percent bar filled*/
+    }
+    20% {
+        width: 35%;
+    }
+    40% {
+        width: 65%;
+    }
+    60% {
+        width: 70%;
+    }
+    80% {
+        width: 95%;
+    }
+    90% {
+        width: 96%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+.mobile-tip {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .mobile-tip {
+        font: 13px "Emtato Pixel";
+        color: var(--color-warm-cream);
+        position: absolute;
+        z-index: 15;
+        bottom: 20%;
+        display: block;
+    }
+}

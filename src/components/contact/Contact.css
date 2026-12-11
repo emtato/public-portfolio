@@ -1,0 +1,234 @@
+.contact-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: #737373;
+    z-index: 1;
+    container-type: size;
+    overflow: hidden;
+}
+
+.contact-ratio-box {
+    position: relative;
+    width: min(100cqw, calc(100cqh * 107 / 52));
+    aspect-ratio: 107 / 52;
+    container-type: inline-size;
+}
+
+.contact-content {
+    position: absolute;
+    inset: 0;
+    font: 1cqw "Emtato Pixel";
+}
+
+.contact-container-background {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    image-rendering: pixelated;
+
+}
+
+/* placed items */
+/* email section */
+
+.contact-email-section { /* topleft = topleft of email popup*/
+    position: absolute;
+    right: 0;
+    top: 27%;
+    width: 30.5%;
+    height: 73%;
+    z-index: 1;
+}
+
+.contact-emailto-text {
+    color: var(--color-smoky-charcoal);
+    font: inherit;
+    border: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+}
+
+.contact-email-copied {
+    position: absolute;
+    top: 1.5cqw;
+    left: 0;
+    color: var(--color-grey-plum);
+    font-size: 0.7em;
+}
+
+.contact-emailsubject-text {
+    color: var(--color-smoky-charcoal);
+    position: absolute;
+    top: 3.7cqw;
+    left: 0;
+}
+
+.contact-email-body {
+    top: 7.3cqw;
+    font-size: 0.8em;
+    position: absolute;
+    color: var(--color-grey-plum);
+}
+
+.contact-email-button {
+    image-rendering: pixelated;
+    width: 8cqw;
+    height: 3cqw;
+    position: absolute;
+    bottom: 2cqw;
+    right: 2cqw;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.contact-email-button-img {
+    image-rendering: pixelated;
+    width: 8cqw;
+    height: 3cqw;
+    position: absolute;
+}
+
+.contact-email-button-img:hover {
+    filter: brightness(1.2);
+}
+
+
+.contact-email-button-text {
+    color: var(--color-smoky-charcoal);
+    position: absolute;
+}
+
+/* silly mail section*/
+.contact-email-inbox-wrapper {
+    color: #9a8e96;
+    line-height: 2.8;
+    position: absolute;
+    top: 13.5%;
+    left: 28%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-email-inbox-text {
+
+}
+
+.contact-email-inbox-star {
+
+    image-rendering: pixelated;
+    width: 1.5cqw;
+    height: 1.5cqw;
+    position: absolute;
+    top: 78.3%;
+    left: 25%;
+}
+
+/* contact card section */
+
+.contact-card-section {
+    position: absolute;
+    top: 1.8%;
+    left: 0.9%;
+    width: 22.4%;
+    height: 96%;
+    z-index: 1;
+    border: 1px solid var(--color-smoky-charcoal);
+}
+
+.contact-card-img {
+    width: 40%;
+    aspect-ratio: 1;
+    top: 7%;
+    left: 30%;
+    box-sizing: border-box;
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid var(--color-grey-plum);
+}
+
+.contact-card-name {
+    color: var(--color-smoky-charcoal);
+    position: absolute;
+    top: 29.3%;
+    left: -4%;
+    width: 100%;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+.contact-current-time {
+    color: var(--color-smoky-charcoal);
+    position: absolute;
+    top: 36%;
+    width: 100%;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+.contact-card-links {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5cqw;
+    font-size: 1.25em;
+}
+
+.contact-card-links a {
+    color: #0000ee;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.contact-card-details {
+    position: absolute;
+    left: 0;
+    bottom: 1.5%;
+    width: 100%;
+    height: 12%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35cqw;
+    color: var(--color-smoky-charcoal);
+    font-size: 0.9em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.contact-card-location {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35cqw;
+}
+
+.contact-card-location img {
+    width: auto;
+    height: 1.6cqw;
+    image-rendering: pixelated;
+}
+
+
+/* mobeel*/
+@media (max-width: 800px) {
+
+    .contact-ratio-box {
+        transform: rotate(90deg) scale(1.7);
+    }
+
+}

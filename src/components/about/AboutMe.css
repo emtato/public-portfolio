@@ -1,0 +1,682 @@
+/* ------------------------------------------------------------------------------------------- -v-
+   ABOUT ME: Scroll container -> sticky scene -> desk and notebook layers
+----------------------------------------------------------------------------------------------- -o- */
+
+.aboutme-scroll-container {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior-y: none;
+}
+
+.aboutme-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* For IE and Edge */
+.aboutme-scroll-container {
+    -ms-overflow-style: none;
+}
+
+/* For Firefox */
+.aboutme-scroll-container {
+    scrollbar-width: none;
+}
+
+.aboutme-scroll-space {
+    height: 125%;
+}
+
+.aboutme-scene {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    container-type: size;
+    overflow: hidden; /* Boundary and coordinate system for the notebook */
+}
+
+.aboutme-desk-background {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* ------------------------------------------------------------------------------------------- -v-
+   NOTEBOOK CANVAS, PAGE PANNING Pan wrapper -> notebook canvas -> notebook background and page containers
+----------------------------------------------------------------------------------------------- -o- */
+
+.aboutme-notebook-pan { /*calculate scroll progress from current pos to page 2:*/
+    --pan-end-x: -67%;
+    --pan-end-y: -18%;
+
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    transform: translate(
+            calc(var(--pan-end-x) * var(--scroll-progress)),
+            calc(var(--pan-end-y) * var(--scroll-progress))
+    );
+}
+
+.aboutme-notebook {
+    width: clamp(120cqh, 140%, 300cqh); /* Prevent additional shrinking when the viewport is narrow */
+    aspect-ratio: 3 / 2;
+    position: absolute;
+    left: 9%;
+    top: 6%;
+    z-index: 2;
+    display: flex;
+    flex-direction: row;
+    container-type: inline-size; /* Text scales from this one notebook coordinate system */
+    transform: rotate(6.7deg);
+}
+
+.aboutme-notebook-background {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+}
+
+/* ------------------------------------------------------------------------------------------- -v-
+   photo classes: Used by the page 1 portrait and every page 2 scrapbook photograph
+----------------------------------------------------------------------------------------------- -o- */
+
+.aboutme-page1-portrait-photo, .aboutme-page2-gym-gif,
+.aboutme-page2-fuji-photo, .aboutme-page2-flower-photo, .aboutme-page2-cat-photo {
+    display: block;
+    box-sizing: border-box;
+    border: 0.22cqw solid var(--color-warm-cream);
+    box-shadow: 0.28cqw 0.34cqw 0 rgba(51, 47, 45, 0.22);
+}
+
+.aboutme-page2-food-photo { /* smaller shadow since taped on both ends*/
+    display: block;
+    box-sizing: border-box;
+    border: 0.22cqw solid var(--color-warm-cream);
+    box-shadow: 0.12cqw 0.14cqw 0 rgba(51, 47, 45, 0.22);
+}
+
+/* ------------------------------------------------------------------------------------------- -v-
+                                PAGE 1: PROFESSIONAL INTRODUCTION
+----------------------------------------------------------------------------------------------- -o- */
+
+/* Page container */
+
+.aboutme-page1-container {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 4;
+    box-sizing: border-box;
+    padding: 5.3% 4.2% 0 6%; /* Start text inside the notebook's lined area */
+}
+
+/* Greeting and body copy */
+
+.aboutme-page1-greeting {
+    position: absolute;
+    top: 0.3%;
+    left: 35%;
+    font: 5cqw "NYCD";
+}
+
+.aboutme-page1-note {
+    top: 2%;
+    left: 71%;
+    position: absolute;
+    font: 1.5cqw "Caveat";
+    line-height: 1.3cqw;
+    transform: rotate(2deg);
+    color: var(--colour-brick);
+}
+
+.language-1 {
+    left: 31.5%;
+}
+
+.language-2 { /* edit font size and placement for chinese greeting*/
+    top: 2%;
+    font: 4.5cqw "LKJJT";
+}
+
+.aboutme-page1-name-intro {
+    color: var(--color-bright-plum);
+    font: 2.5cqw "Caveat";
+    line-height: 2.2cqw;
+}
+
+.aboutme-page1-body-line {
+    font: 1.6cqw "Arvo";
+    line-height: 2.18cqw;
+}
+
+.aboutme-page1-tempo-link {
+    color: skyblue;
+    font: 1.6cqw "Arvo";
+}
+
+.aboutme-page1-values-line {
+    margin-top: -0.25cqw;
+    font: 1.6cqw "Arvo";
+    line-height: 2.192cqw;
+}
+
+.aboutme-page1-handwritten-emphasis {
+    margin-right: 0.15cqw;
+    color: var(--colour-brick);
+    font: 2cqw "Caveat";
+}
+
+.aboutme-page1-closing-star {
+    color: var(--color-bright-plum);
+    font: 1.6cqw "Arvo";
+    line-height: 2.192cqw;
+}
+
+
+/* portrait collage: photo -> tape -> pixel sprout */
+
+.aboutme-page1-portrait-photo,
+.aboutme-page1-portrait-tape,
+.aboutme-page1-portrait-sprout {
+    position: absolute;
+}
+
+.aboutme-page1-portrait-photo {
+    width: 25%;
+    aspect-ratio: 3213 / 4388; /* Original portrait dimensions. */
+    top: 7.17%;
+    left: 66.7%;
+    z-index: 5;
+}
+
+.aboutme-page1-portrait-tape {
+    width: 8%;
+    top: 6%;
+    left: 77%;
+    z-index: 6;
+    image-rendering: pixelated;
+    opacity: 0.5;
+}
+
+.aboutme-page1-portrait-sprout {
+    width: 3.5%;
+    top: 10.3%;
+    left: 78.5%;
+    z-index: 6;
+    image-rendering: pixelated;
+    transform: rotate(-7deg);
+}
+
+/* Highlight overlays for the two professional facts */
+
+.aboutme-page1-university-highlight,
+.aboutme-page1-internship-highlight {
+    position: absolute;
+    z-index: 6;
+    image-rendering: pixelated;
+    opacity: 0.7;
+}
+
+.aboutme-page1-university-highlight {
+    width: 34%;
+    top: 18%;
+    left: 30.7%;
+}
+
+.aboutme-page1-internship-highlight {
+    width: 38.6%;
+    top: 27.8%;
+    left: 23.3%;
+}
+
+/* Page 1 navigation button -> desktop and mobile labels */
+
+.aboutme-page1-next-button {
+    position: absolute;
+    left: 10%;
+    top: 43.5%;
+    z-index: 5;
+    border: none;
+    background-color: transparent;
+    color: var(--color-bright-plum);
+    font: 2.2cqw "NYCD";
+    cursor: pointer;
+}
+
+.aboutme-page1-next-desktop-label {
+    display: inline;
+}
+
+.aboutme-page1-next-mobile-label {
+    width: 100%;
+    display: none;
+    position: absolute;
+    left: 15%;
+    top: 43.5%;
+}
+
+.aboutme-page1-footer {
+    font: 1cqw "Arvo";
+    position: absolute;
+    bottom: 49.88%;
+    left: 11%;
+    z-index: 5;
+}
+
+.page1-note-formobile {
+    font: 1.6cqw "Arvo";
+    position: absolute;
+    bottom: 20%;
+    left: 15%;
+    z-index: 5;
+    line-height: 2.192cqw;
+}
+
+/* ------------------------------------------------------------------------------------------- -v-
+                      PAGE 2 : IMAGE SCRAPBOOK
+----------------------------------------------------------------------------------------------- -o- */
+
+.back-next-button-container {
+    position: absolute;
+    top: 0.2%;
+    right: 11%;
+    z-index: 5;
+    display: flex;
+    flex-direction: row;
+    gap: 1.5cqw;
+}
+
+.back-next-button {
+    border: none;
+    background-color: transparent;
+    color: var(--color-bright-plum);
+    font: 4cqw "Caveat";
+    cursor: pointer;
+}
+
+.aboutme-page1-next-button:hover, .back-next-button:hover {
+    color: var(--color-blush);
+}
+
+/* Page container and heading */
+
+.aboutme-page2-container {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    z-index: 4;
+    box-sizing: border-box;
+}
+
+.aboutme-page2-heading {
+    position: absolute;
+    top: 2%;
+    left: 24%;
+    z-index: 8;
+    font: 3.4cqw "NYCD";
+}
+
+.aboutme-page2-intro {
+    position: absolute;
+    top: 8%;
+    left: 11%;
+    z-index: 8;
+    font: 1.35cqw "Arvo";
+    line-height: 2.2cqw;
+}
+
+/* Shared text treatment, used by the lifting, food, and camera story groups below */
+
+.aboutme-page2-lifting-story,
+.aboutme-page2-food-story,
+.aboutme-page2-camera-story {
+    position: absolute;
+    z-index: 8;
+    color: var(--color-smoky-charcoal);
+    line-height: 2cqw;
+}
+
+.aboutme-page2-lifting-story > span,
+.aboutme-page2-food-story > span,
+.aboutme-page2-camera-story > span {
+    display: block;
+}
+
+.aboutme-page2-lifting-star,
+.aboutme-page2-food-star,
+.aboutme-page2-camera-star {
+    position: absolute;
+    left: -1.8cqw;
+    color: var(--color-bright-plum);
+    font: 1.45cqw "Arvo";
+}
+
+.aboutme-page2-lifting-emphasis,
+.aboutme-page2-food-emphasis,
+.aboutme-page2-camera-emphasis {
+    color: var(--colour-brick);
+    font: 2cqw "Caveat";
+    line-height: 1.8cqw;
+}
+
+.aboutme-page2-food-label,
+.aboutme-page2-camera-label {
+    font: 1.18cqw "Arvo";
+    line-height: 2.2cqw;
+}
+
+/* Shared page 2 photo and tape treatment, used by the gym, food, Fuji, flower, and cat groups  */
+
+.aboutme-page2-gym-photo-group,
+.aboutme-page2-food-photo-group,
+.aboutme-page2-fuji-photo-group,
+.aboutme-page2-flower-photo-group,
+.aboutme-page2-cat-photo-group {
+    position: absolute;
+    z-index: 3;
+}
+
+.aboutme-page2-gym-gif,
+.aboutme-page2-food-photo,
+.aboutme-page2-fuji-photo,
+.aboutme-page2-flower-photo,
+.aboutme-page2-cat-photo {
+    width: 100%;
+}
+
+.aboutme-page2-gym-tape,
+.aboutme-page2-food-tape-left,
+.aboutme-page2-food-tape-right,
+.aboutme-page2-fuji-tape,
+.aboutme-page2-flower-tape,
+.aboutme-page2-cat-tape {
+    position: absolute;
+    z-index: 5;
+    image-rendering: pixelated;
+    opacity: 0.62;
+    pointer-events: none;
+}
+
+/* Lifting story */
+
+.aboutme-page2-lifting-story {
+    top: 11.4%;
+    left: 11%;
+}
+
+.aboutme-page2-lifting-star {
+    top: -3%;
+}
+
+/* Gym photo group: GIF -> top tape -> arrow -> caption */
+
+.aboutme-page2-gym-photo-group {
+    width: 25%;
+    top: 7.4%;
+    left: 65%;
+    z-index: 4;
+    transform: rotate(4deg);
+}
+
+.aboutme-page2-gym-tape {
+    width: 52%;
+    top: -6%;
+    left: 24%;
+}
+
+.aboutme-page2-gym-arrow {
+    width: 16%;
+    position: absolute;
+    right: 26%;
+    bottom: 13%;
+    z-index: 6;
+    transform: rotate(-8deg);
+}
+
+.aboutme-page2-gym-caption {
+    position: absolute;
+    right: 5%;
+    bottom: 4%;
+    z-index: 6;
+    color: var(--color-warm-cream);
+    font: 1.35cqw "Caveat";
+    text-shadow: 0.08cqw 0.08cqw 0 var(--color-smoky-charcoal);
+}
+
+/* Food photo group: photo -> upper-left tape -> right-side tape */
+
+.aboutme-page2-food-photo-group {
+    width: 39%;
+    top: 15%;
+    left: 7%;
+    z-index: 4;
+    transform: rotate(-2.5deg);
+}
+
+.aboutme-page2-food-tape-left {
+    width: 18%;
+    bottom: -5%;
+    left: -6%;
+    transform: rotate(+35deg);
+}
+
+.aboutme-page2-food-tape-right {
+    width: 18%;
+    right: -8%;
+    top: -4%;
+    transform: rotate(50deg);
+}
+
+/* Food story: star -> label -> handwritten emphasis */
+
+.aboutme-page2-food-story {
+    top: 17.9%;
+    left: 50%;
+}
+
+.aboutme-page2-food-star {
+    top: 55%;
+}
+
+.aboutme-page2-food-label {
+    transform: translateX(-1.3cqw);
+}
+
+/* Camera story: star -> label -> handwritten emphasis */
+
+.aboutme-page2-camera-story {
+    width: 27%;
+    top: 34.35%;
+    left: 11%;
+}
+
+.aboutme-page2-camera-star {
+    top: 55%;
+}
+
+/* Fuji photo group: photo -> top tape */
+
+.aboutme-page2-fuji-photo-group {
+    width: 27%;
+    top: 29%;
+    left: 37%;
+    z-index: 2;
+    transform: rotate(-5deg);
+}
+
+.aboutme-page2-fuji-tape {
+    width: 48%;
+    top: -3%;
+    left: 26%;
+}
+
+/* Flower photo group: photo -> top-right tape */
+
+.aboutme-page2-flower-photo-group {
+    width: 18%;
+    top: 31.5%;
+    left: 59%;
+    z-index: 4;
+    transform: rotate(7deg);
+}
+
+.aboutme-page2-flower-tape {
+    width: 34%;
+    top: -6.7%;
+    left: 59%;
+    transform: rotate(6deg);
+}
+
+/* Cat photo group: photo -> top tape */
+
+.aboutme-page2-cat-photo-group {
+    width: 16%;
+    top: 40%;
+    left: 72%;
+    z-index: 5;
+    transform: rotate(5deg);
+}
+
+.aboutme-page2-cat-tape {
+    width: 46%;
+    top: -7%;
+    left: 27%;
+    transform: rotate(-5deg);
+}
+
+/* Closing camera-roll note */
+
+.aboutme-page2-closing-line {
+    width: 30%;
+    position: absolute;
+    top: 44.2%;
+    left: 11%;
+    z-index: 8;
+    font: 1.08cqw "Arvo";
+    line-height: 2.2cqw;
+}
+
+.page2-signature {
+    position: absolute;
+    top: 47.2%;
+    left: 11%;
+    width: 20%;
+    z-index: 8;
+}
+
+.end-sticky-note {
+    position: absolute;
+    top: 15%;
+    left: 94%;
+    width: 25%;
+    transform: rotate(5deg);
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.end-sticky-note-img {
+    image-rendering: pixelated;
+    width: 100%;
+    height: 50%;
+}
+
+.end-sticky-note-text {
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    color: var(--color-smoky-charcoal);
+    font: 1.7cqw "NYCD";
+    line-height: 2.2cqw;
+}
+
+.end-sticky-note:hover {
+    transform: rotate(0deg);
+}
+
+/* ------------------------------------------------------------------------------------------- -v-
+                           mobile layout
+----------------------------------------------------------------------------------------------- -o- */
+
+@media (max-width: 910px) {
+    /* Notebook canvas and page panning */
+    .aboutme-notebook {
+        left: -8%;
+        top: 10%;
+    }
+
+    .aboutme-notebook-pan { /*calculate scroll progress from current pos to page 2:*/
+        --pan-end-x: -100%;
+        --pan-end-y: -8%;
+    }
+
+    /* Page 1 text and navigation */
+    .aboutme-page1-container {
+        padding: 5.3% 3% 0 6%;
+    }
+
+    .aboutme-page1-body-line {
+        font: 1.6cqw "Arvo";
+        line-height: 2.2cqw;
+    }
+
+
+    .aboutme-page1-internship-highlight {
+        top: 27.5%;
+    }
+
+    .aboutme-page1-values-line {
+        margin-top: -0.4cqw;
+    }
+
+    .aboutme-page1-mobile-fix {
+        line-height: 1.8cqw;
+    }
+
+
+    .aboutme-page1-closing-star {
+        color: var(--color-bright-plum);
+        font: 1.6cqw "Arvo";
+        line-height: 1.8cqw;
+    }
+
+    .aboutme-page1-next-button {
+        width: 80%;
+        height: 10%;
+        position: absolute;
+        top: 51.8%;
+        font: 2.6cqw "NYCD";
+    }
+
+
+    .aboutme-page1-next-desktop-label {
+        display: none;
+    }
+
+    .aboutme-page1-next-mobile-label {
+        display: inline;
+        position: absolute;
+    }
+
+    .end-sticky-note {
+        top: 60%;
+        left: 60%;
+        width: 50%;
+    }
+    .end-sticky-note-text {
+        font: 3.5cqw "NYCD";
+    }
+}
